@@ -37,6 +37,45 @@
   for (const node of document.querySelectorAll(".switch, .hint")) node.hidden = false;
 }
 
+// The small thread in the bar: the needle comes down, ties a knot and points at the switch.
+{
+  const press = document.querySelector(".press");
+  const line = document.getElementById("pull");
+  const [shade, wool, twist, tip] = press.querySelectorAll(".shade, .wool, .twist, .tip");
+  const narrow = matchMedia("(max-width: 640px)"); // there the thread takes a shorter way
+  const wide = line.getAttribute("d");
+  let length;
+  let part = 0; // how much of the thread has come down, from 0 to 1
+
+  const tie = () => {
+    const done = part * length;
+    const end = line.getPointAtLength(done);
+    const back = line.getPointAtLength(done - 1);
+    shade.style.strokeDasharray = wool.style.strokeDasharray = `${done} 999`;
+    twist.style.strokeDasharray = `${"2 8 ".repeat(done / 10)}0 999`;
+    tip.setAttribute("transform", `translate(${end.x} ${end.y}) rotate(${(Math.atan2(end.y - back.y, end.x - back.x) * 180) / Math.PI - 90})`);
+  };
+  const fit = () => {
+    line.setAttribute("d", narrow.matches ? line.dataset.narrow : wide);
+    length = line.getTotalLength();
+    tie();
+  };
+
+  let start;
+  const step = (now) => {
+    start ??= now + 500;
+    const time = Math.min(1, Math.max(0, (now - start) / 2200));
+    part = time < 0.5 ? 2 * time ** 2 : 1 - 2 * (1 - time) ** 2;
+    tie();
+    if (time < 1) requestAnimationFrame(step);
+    else press.classList.add("tied");
+  };
+  if (matchMedia("(prefers-reduced-motion: reduce)").matches) part = 1;
+  else requestAnimationFrame(step);
+  fit();
+  narrow.addEventListener("change", fit); // a phone that turns on its side
+}
+
 // The red thread: it leaves the handkerchief, ties a knot at every stop and stays open at the end.
 {
   const main = document.querySelector("main");

@@ -11,6 +11,7 @@ The year of a full-stack developer, told on one page: ten knots on a red thread,
 - Plain HTML, CSS and JavaScript: no framework, no build, no request to other sites. Open `index.html` and it runs.
 - The names to hide are marked by hand with `data-kind`. `script.js` numbers them and swaps the text.
 - The red thread is an SVG path that `script.js` computes from the position of the ten stops, so it always passes through them. The needle follows the reader, and stands still for those who prefer no motion.
+- A smaller needle ties a knot in the bar at the top and points at the switch.
 - Without JavaScript the whole story is still there: only the switch and the thread are missing.
 - The drawings are SVG inside the page, not picture files.
 

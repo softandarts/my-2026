@@ -25,9 +25,11 @@ button { font: inherit; cursor: pointer; }
 
 .bar { position: sticky; top: 0; z-index: 10; border-bottom: 1px solid #2a3859; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-block: 10px; background: var(--cloth-deep); color: #fff; }
 .who { font: 600 20px/1.2 var(--title); text-decoration: none; }
-.switch { display: flex; padding: 4px; border-radius: 10px; background: #2a3859; }
+.switch { position: relative; display: flex; padding: 4px; border-radius: 10px; background: #2a3859; }
 .switch button { min-height: 44px; padding: 0 16px; border: 0; border-radius: 7px; background: none; color: #dfe6f3; }
 .switch [aria-pressed="true"] { background: #fff; color: #172036; font-weight: 600; }
+/* A needle ties a knot and points at the switch. */
+.press { position: absolute; left: -2px; top: 50%; width: min(244px, 100vw - 500px); translate: -100% -50%; transform-origin: 100% 50%; overflow: visible; fill: none; stroke-linecap: round; pointer-events: none; }
 
 .hero { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); align-items: center; gap: 24px 48px; background: var(--cloth-deep); color: #fff; overflow: hidden; }
 .words { padding-block: clamp(32px, 5vw, 72px); }
@@ -117,10 +119,18 @@ footer p { max-width: 90ch; margin-bottom: 6px; }
 }
 @media (min-width: 641px) and (max-width: 1160px) { .pocket { mask-image: linear-gradient(90deg, #0000, #000 48px); } }
 @media (max-width: 640px) {
+  .bar { row-gap: 14px; }
+  .switch { width: 100%; }
+  .switch button { flex: 1; padding: 0 6px; }
+  .press { left: 78%; top: -2px; width: min(195px, 50vw); rotate: 30deg; }
   .hero { grid-template-columns: minmax(0, 1fr); padding-bottom: 0; }
   .words { padding-bottom: 0; }
   .pocket { width: calc(100% + 40px); margin-inline: -20px; min-height: 0; height: auto; }
 }
-@media (max-width: 480px) { .switch { width: 100%; } .switch button { flex: 1; padding: 0 6px; } }
-@media (prefers-reduced-motion: no-preference) { .masked [data-kind] { animation: sew .35s ease-out; } @keyframes sew { from { transform: rotate(-3deg) scale(.9); opacity: .2; } } }
+@media (prefers-reduced-motion: no-preference) {
+  .masked [data-kind] { animation: sew .35s ease-out; }
+  @keyframes sew { from { transform: rotate(-3deg) scale(.9); opacity: .2; } }
+  .press.tied > g { animation: prick 3s ease-in-out 8; }
+  @keyframes prick { 12%, 36% { transform: translateX(12px); } 24%, 48% { transform: none; } }
+}
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
